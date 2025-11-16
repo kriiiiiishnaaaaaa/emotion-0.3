@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - EmotionAware Coach</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🧠 EmotionAware</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <span class="icon">💬</span>
+                    <span>Chat</span>
+                </a>
+                <a href="/profile" class="nav-item active">
+                    <span class="icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="#" id="logoutBtn" class="nav-item">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="profile-container">
+                <h1>Your Profile</h1>
+
+                <div class="profile-section">
+                    <h2>Personal Information</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Name</label>
+                            <p id="profileName">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="profileEmail">Loading...</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Member Since</label>
+                            <p id="memberSince">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2>Emotion Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">😊</div>
+                            <div class="stat-value" id="happyCount">0</div>
+                            <div class="stat-label">Happy</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">😢</div>
+                            <div class="stat-value" id="sadCount">0</div>
+                            <div class="stat-label">Sad</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">😨</div>
+                            <div class="stat-value" id="fearCount">0</div>
+                            <div class="stat-label">Fear</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">😠</div>
+                            <div class="stat-value" id="angryCount">0</div>
+                            <div class="stat-label">Angry</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">😐</div>
+                            <div class="stat-value" id="neutralCount">0</div>
+                            <div class="stat-label">Neutral</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">😲</div>
+                            <div class="stat-value" id="surpriseCount">0</div>
+                            <div class="stat-label">Surprised</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list" id="activityList">
+                        <p>Loading activity...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

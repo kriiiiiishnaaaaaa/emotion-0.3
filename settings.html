@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - EmotionAware Coach</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🧠 EmotionAware</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <span class="icon">💬</span>
+                    <span>Chat</span>
+                </a>
+                <a href="/profile" class="nav-item">
+                    <span class="icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="/settings" class="nav-item active">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="#" id="logoutBtn" class="nav-item">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="settings-container">
+                <h1>Settings</h1>
+
+                <div class="settings-section">
+                    <h2>Preferences</h2>
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <strong>Voice Responses</strong>
+                            <p>Enable AI to speak responses aloud</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="voiceResponses" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <strong>Camera Detection</strong>
+                            <p>Enable real-time emotion detection</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="cameraDetection" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <strong>Save Chat History</strong>
+                            <p>Store conversation logs</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="saveChatHistory" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h2>Notifications</h2>
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <strong>Daily Reminders</strong>
+                            <p>Get daily check-in reminders</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="dailyReminders">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h2>Data & Privacy</h2>
+                    <button class="btn-secondary" id="exportDataBtn">Export My Data</button>
+                    <button class="btn-danger" id="deleteAccountBtn">Delete Account</button>
+                </div>
+
+                <div id="message" class="message" style="display: none;"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

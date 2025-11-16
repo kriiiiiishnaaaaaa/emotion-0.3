@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EmotionAware Coach</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🧠 EmotionAware</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item active">
+                    <span class="icon">💬</span>
+                    <span>Chat</span>
+                </a>
+                <a href="/profile" class="nav-item">
+                    <span class="icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="#" id="logoutBtn" class="nav-item">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="user-info">
+                    <h3>Welcome, <span id="userName">User</span></h3>
+                    <p id="currentEmotion">Detecting emotion...</p>
+                </div>
+                <div class="emotion-indicator">
+                    <div class="emotion-badge" id="emotionBadge">
+                        <span class="emotion-icon" id="emotionIcon">😊</span>
+                        <span class="emotion-text" id="emotionText">Neutral</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <!-- Greeting Section -->
+                <div class="chat-greeting" id="chatGreeting">
+                    <h2>Hello! I'm your EmotionAware Coach 🤗</h2>
+                    <p>I'm here to support you through social anxiety. I can see your emotions and respond accordingly.</p>
+                    <p>You can type or use the microphone button to talk with me!</p>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will appear here -->
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <button class="voice-btn" id="voiceBtn" title="Click to speak">
+                        🎙️
+                    </button>
+                    <input type="text" id="chatInput" placeholder="Type your message or click the microphone..." autocomplete="off">
+                    <button class="send-btn" id="sendBtn">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Camera Window -->
+        <div class="floating-camera" id="floatingCamera">
+            <div class="camera-header" id="cameraHeader">
+                <span>📹 Camera</span>
+                <button class="minimize-btn" id="minimizeBtn">−</button>
+            </div>
+            <div class="camera-body">
+                <video id="video" autoplay muted></video>
+                <canvas id="overlay" style="display: none;"></canvas>
+                <div class="camera-status" id="cameraStatus">
+                    <span class="status-dot"></span>
+                    <span>Detecting...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection@0.0.3"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

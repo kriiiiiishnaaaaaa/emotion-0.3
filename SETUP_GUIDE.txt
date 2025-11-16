@@ -1,0 +1,255 @@
+═══════════════════════════════════════════════════════════════════
+   EMOTIONAWARE SOCIAL ANXIETY COACH - SETUP GUIDE
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: INSTALL NODE.JS
+-----------------------
+Download and install Node.js from: https://nodejs.org/
+Choose the LTS (Long Term Support) version
+Verify installation by opening terminal and typing: node --version
+
+
+STEP 2: INSTALL MONGODB
+------------------------
+Option A - Local MongoDB:
+  Download from: https://www.mongodb.com/try/download/community
+  Install and run MongoDB service
+
+Option B - MongoDB Atlas (Cloud - Recommended):
+  1. Go to: https://www.mongodb.com/cloud/atlas
+  2. Create free account
+  3. Create a cluster
+  4. Get connection string
+  5. Save it for later
+
+
+STEP 3: GET FIREBASE ACCOUNT
+-----------------------------
+1. Go to: https://console.firebase.google.com/
+2. Click "Add Project"
+3. Name it (e.g., "emotion-coach")
+4. Click "Continue" through the steps
+5. Go to "Authentication" → "Sign-in method"
+6. Enable "Email/Password"
+7. Go to "Project Settings" (gear icon)
+8. Scroll down to "Your apps"
+9. Click web icon (</>)
+10. Copy the firebaseConfig object
+11. Save it for later
+
+
+STEP 4: GET OPENAI API KEY
+---------------------------
+1. Go to: https://platform.openai.com/
+2. Sign up for account
+3. Add payment method (requires $5 minimum)
+4. Go to: https://platform.openai.com/api-keys
+5. Click "Create new secret key"
+6. Copy the key (starts with "sk-")
+7. Save it for later
+
+
+STEP 5: EXTRACT THE PROJECT
+----------------------------
+Extract the emotion-coach.zip file to your desired location
+
+
+STEP 6: OPEN PROJECT IN TERMINAL
+---------------------------------
+Windows:
+  1. Open folder in File Explorer
+  2. Type "cmd" in the address bar
+  3. Press Enter
+
+Mac/Linux:
+  1. Open Terminal
+  2. Type: cd /path/to/emotion-coach
+  3. Press Enter
+
+
+STEP 7: INSTALL DEPENDENCIES
+-----------------------------
+In the terminal, type:
+  npm install
+
+Wait for installation to complete (may take 2-5 minutes)
+
+
+STEP 8: CREATE .env FILE
+-------------------------
+1. Copy the .env.example file
+2. Rename the copy to: .env
+3. Open .env in any text editor
+4. Fill in your values:
+
+MONGODB_URI=mongodb://localhost:27017/emotion-coach
+(Or use your MongoDB Atlas connection string)
+
+PORT=3000
+
+OPENAI_API_KEY=sk-your-key-here
+(Paste your OpenAI key from Step 4)
+
+SESSION_SECRET=make_this_a_random_string_12345
+(Change this to any random string)
+
+
+STEP 9: UPDATE FIREBASE CONFIG
+-------------------------------
+1. Open: public/js/firebase-config.js in text editor
+2. Replace the placeholder values with your Firebase config from Step 3:
+
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+3. Save the file
+
+
+STEP 10: START MONGODB
+-----------------------
+If using local MongoDB:
+  Windows: Start "MongoDB" service from Services
+  Mac: brew services start mongodb-community
+  Linux: sudo systemctl start mongod
+
+If using MongoDB Atlas:
+  No action needed - it's already running in the cloud
+
+
+STEP 11: RUN THE APPLICATION
+-----------------------------
+In the terminal (in project folder), type:
+  npm start
+
+You should see:
+  "🚀 Server running on http://localhost:3000"
+  "✅ MongoDB Connected Successfully"
+
+
+STEP 12: OPEN IN BROWSER
+-------------------------
+Open your web browser and go to:
+  http://localhost:3000
+
+
+STEP 13: CREATE ACCOUNT
+------------------------
+1. Click "Get Started" or "Sign Up"
+2. Enter your name, email, and password
+3. Click "Create Account"
+4. You'll be redirected to the dashboard
+
+
+STEP 14: ALLOW CAMERA ACCESS
+-----------------------------
+When prompted, click "Allow" to enable camera access
+The floating camera window will appear in the top-right corner
+
+
+STEP 15: START CHATTING
+------------------------
+1. Type a message in the chat box, or
+2. Click the microphone 🎙️ button to speak
+3. The AI will respond based on your detected emotion
+
+
+═══════════════════════════════════════════════════════════════════
+   TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Problem: "npm install" fails
+Solution: 
+  - Make sure Node.js is installed
+  - Run: npm cache clean --force
+  - Try again: npm install
+
+Problem: MongoDB connection error
+Solution:
+  - Check if MongoDB is running
+  - Verify your MONGODB_URI in .env file
+  - For Atlas: Check network access settings
+
+Problem: OpenAI API error
+Solution:
+  - Verify API key is correct in .env
+  - Check you have credits on OpenAI account
+  - Make sure there are no extra spaces
+
+Problem: Camera not working
+Solution:
+  - Allow camera permissions in browser
+  - Use HTTPS in production (required for camera)
+  - Try a different browser (Chrome recommended)
+
+Problem: Firebase authentication error
+Solution:
+  - Verify firebase-config.js has correct values
+  - Check Email/Password auth is enabled in Firebase Console
+  - Clear browser cache and try again
+
+Problem: Port 3000 already in use
+Solution:
+  - Change PORT in .env to 3001 or another number
+  - Or stop the other application using port 3000
+
+
+═══════════════════════════════════════════════════════════════════
+   FEATURES OVERVIEW
+═══════════════════════════════════════════════════════════════════
+
+✅ User Authentication (Login/Signup/Logout)
+✅ Real-time Facial Emotion Detection
+✅ AI Chatbot with Emotion-Aware Responses
+✅ Voice Input (Speech-to-Text)
+✅ Voice Output (Text-to-Speech)
+✅ Floating Draggable Camera Window
+✅ Emotion & Chat History Logging
+✅ User Profile with Statistics
+✅ Settings & Preferences
+✅ Modern Glassmorphism UI
+
+
+═══════════════════════════════════════════════════════════════════
+   DEPLOYMENT TO GITHUB
+═══════════════════════════════════════════════════════════════════
+
+1. Create a GitHub account at: https://github.com
+
+2. Create a new repository:
+   - Click the "+" icon
+   - Select "New repository"
+   - Name it "emotion-coach"
+   - Click "Create repository"
+
+3. Initialize Git in your project folder:
+   Open terminal in project folder and run:
+   
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/emotion-coach.git
+   git push -u origin main
+
+4. Your code is now on GitHub!
+
+IMPORTANT: Never commit the .env file (it's already in .gitignore)
+
+
+═══════════════════════════════════════════════════════════════════
+   CONTACT & SUPPORT
+═══════════════════════════════════════════════════════════════════
+
+For issues or questions:
+- Check the README.md file
+- Review the troubleshooting section above
+- Create an issue on GitHub
+
+Built with ❤️ for mental wellness
+═══════════════════════════════════════════════════════════════════

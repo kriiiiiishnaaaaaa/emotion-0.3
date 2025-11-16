@@ -1,0 +1,105 @@
+═══════════════════════════════════════════════════════════════════
+   QUICK START GUIDE - EmotionAware Social Anxiety Coach
+═══════════════════════════════════════════════════════════════════
+
+🚀 FASTEST WAY TO GET STARTED (5 STEPS)
+
+STEP 1: Install Dependencies
+   npm install
+
+STEP 2: Create .env file (copy from .env.example and fill in):
+   MONGODB_URI=mongodb://localhost:27017/emotion-coach
+   OPENAI_API_KEY=your_openai_key_here
+   SESSION_SECRET=random_secret_string
+
+STEP 3: Update Firebase Config
+   Edit: public/js/firebase-config.js
+   Paste your Firebase credentials from Firebase Console
+
+STEP 4: Start MongoDB
+   Local: mongod
+   Or use MongoDB Atlas connection string
+
+STEP 5: Run the App
+   npm start
+   
+   Open browser: http://localhost:3000
+
+═══════════════════════════════════════════════════════════════════
+
+📋 WHAT YOU NEED BEFORE STARTING:
+
+1. Node.js installed (https://nodejs.org)
+2. MongoDB running (local or Atlas)
+3. Firebase account & config (https://console.firebase.google.com)
+4. OpenAI API key (https://platform.openai.com/api-keys)
+
+═══════════════════════════════════════════════════════════════════
+
+🔧 COMMON COMMANDS:
+
+Start server:
+   npm start
+
+Start with auto-restart:
+   npm run dev
+
+Install dependencies:
+   npm install
+
+═══════════════════════════════════════════════════════════════════
+
+📁 PROJECT FILES:
+
+Frontend:
+   public/index.html - Landing page
+   public/login.html - Login page
+   public/signup.html - Signup page
+   public/dashboard.html - Main dashboard with camera & chat
+   public/profile.html - User profile
+   public/settings.html - Settings page
+
+Backend:
+   server.js - Express server with API endpoints
+
+Styles:
+   public/css/style.css - Main styles
+   public/css/dashboard.css - Dashboard styles
+
+Scripts:
+   public/js/dashboard.js - Main logic with emotion detection
+   public/js/login.js - Login functionality
+   public/js/signup.js - Signup functionality
+   All other .js files - Page-specific logic
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 KEY FEATURES:
+
+✅ Firebase Authentication
+✅ Real-time Emotion Detection (face-api.js)
+✅ AI Chatbot (OpenAI GPT-3.5)
+✅ Voice Chat (Web Speech API)
+✅ Floating Draggable Camera
+✅ MongoDB Data Storage
+✅ Glassmorphism UI
+
+═══════════════════════════════════════════════════════════════════
+
+🌐 DEPLOY TO GITHUB:
+
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/emotion-coach.git
+git push -u origin main
+
+═══════════════════════════════════════════════════════════════════
+
+❓ NEED HELP?
+
+See SETUP_GUIDE.txt for detailed step-by-step instructions
+See README.md for comprehensive documentation
+
+═══════════════════════════════════════════════════════════════════

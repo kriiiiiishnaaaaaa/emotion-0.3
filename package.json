@@ -1,0 +1,25 @@
+{
+  "name": "emotion-aware-social-anxiety-coach",
+  "version": "1.0.0",
+  "description": "EmotionAware Social Anxiety Coach Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["emotion", "ai", "chatbot", "anxiety", "coach"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.0.0",
+    "dotenv": "^16.0.3",
+    "cors": "^2.8.5",
+    "express-session": "^1.17.3",
+    "axios": "^1.4.0",
+    "ws": "^8.13.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
